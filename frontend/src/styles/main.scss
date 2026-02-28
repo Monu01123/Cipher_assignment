@@ -1,0 +1,44 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Import partials
+@forward 'reset';
+@forward 'variables';
+@forward 'mixins';
+
+// Global utility classes
+.u-container {
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding-inline: $space-4;
+
+    @include respond-to(sm) {
+        padding-inline: $space-6;
+    }
+
+    @include respond-to(md) {
+        padding-inline: $space-8;
+    }
+}
+
+.u-fade-in {
+    animation: fadeIn 0.3s ease both;
+}
+
+.u-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+// Scrollbar for entire app
+* {
+    @include custom-scrollbar;
+}

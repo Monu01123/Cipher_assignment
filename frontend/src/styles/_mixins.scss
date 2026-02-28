@@ -1,0 +1,235 @@
+@use 'variables' as *;
+
+// ============================================================
+// Responsive breakpoint mixin (mobile-first)
+// Usage: @include respond-to(sm) { ... }
+// ============================================================
+@mixin respond-to($bp) {
+    @if $bp ==xs {
+        @media (min-width: #{$bp-xs}) {
+            @content;
+        }
+    }
+
+    @else if $bp ==sm {
+        @media (min-width: #{$bp-sm}) {
+            @content;
+        }
+    }
+
+    @else if $bp ==md {
+        @media (min-width: #{$bp-md}) {
+            @content;
+        }
+    }
+
+    @else if $bp ==lg {
+        @media (min-width: #{$bp-lg}) {
+            @content;
+        }
+    }
+}
+
+// ============================================================
+// Flexbox utilities
+// ============================================================
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@mixin flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+// ============================================================
+// Card/Surface styles
+// ============================================================
+@mixin card {
+    background: $color-bg-card;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-md;
+}
+
+@mixin glass {
+    background: rgba($color-bg-elevated, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba($color-border, 0.5);
+}
+
+// ============================================================
+// Typography
+// ============================================================
+@mixin truncate($lines: 1) {
+    @if $lines ==1 {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    @else {
+        display: -webkit-box;
+        -webkit-line-clamp: $lines;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
+
+// ============================================================
+// Buttons
+// ============================================================
+@mixin btn-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-2;
+    border: none;
+    border-radius: $radius-md;
+    cursor: pointer;
+    font-family: $font-primary;
+    font-weight: $font-weight-medium;
+    font-size: $font-size-sm;
+    padding: $space-3 $space-5;
+    min-height: 44px; // touch-friendly
+    transition: all $transition-fast;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:focus-visible {
+        outline: 2px solid $color-border-focus;
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+}
+
+@mixin btn-primary {
+    @include btn-base;
+    background: $color-accent-primary;
+    color: #fff;
+
+    &:hover:not(:disabled) {
+        background: lighten($color-accent-primary, 8%);
+        box-shadow: 0 0 16px rgba($color-accent-primary, 0.4);
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+@mixin btn-success {
+    @include btn-base;
+    background: $color-accent-secondary;
+    color: $color-text-inverse;
+    font-weight: $font-weight-semibold;
+
+    &:hover:not(:disabled) {
+        background: lighten($color-accent-secondary, 6%);
+        box-shadow: 0 0 16px rgba($color-accent-secondary, 0.4);
+        transform: translateY(-1px);
+    }
+}
+
+@mixin btn-ghost {
+    @include btn-base;
+    background: transparent;
+    color: $color-text-secondary;
+    border: 1px solid $color-border;
+
+    &:hover:not(:disabled) {
+        background: $color-bg-elevated;
+        border-color: $color-accent-primary;
+        color: $color-text-primary;
+    }
+}
+
+// ============================================================
+// Scrollbar
+// ============================================================
+@mixin custom-scrollbar {
+    &::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: $color-bg-secondary;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $color-border;
+        border-radius: $radius-full;
+
+        &:hover {
+            background: $color-text-muted;
+        }
+    }
+}
+
+// ============================================================
+// Animations
+// ============================================================
+@mixin shimmer {
+    background: linear-gradient(90deg,
+            $color-bg-tertiary 25%,
+            $color-bg-elevated 50%,
+            $color-bg-tertiary 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}

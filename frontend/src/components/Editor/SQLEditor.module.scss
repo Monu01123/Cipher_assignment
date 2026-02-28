@@ -1,0 +1,65 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.editor {
+    @include flex-column;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    border: 1px solid $color-border;
+    background: #1e1e1e; // VS Dark background
+
+    &__header {
+        @include flex-center;
+        justify-content: flex-start;
+        gap: $space-2;
+        padding: $space-2 $space-4;
+        background: #1e1e1e;
+        border-bottom: 1px solid rgba($color-border, 0.5);
+    }
+
+    &__dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+
+        &[data-color="red"] {
+            background: #ff5f56;
+        }
+
+        &[data-color="yellow"] {
+            background: #ffbd2e;
+        }
+
+        &[data-color="green"] {
+            background: #27c93f;
+        }
+    }
+
+    &__label {
+        margin-left: $space-3;
+        font-size: $font-size-xs;
+        font-family: $font-mono;
+        color: rgba($color-text-secondary, 0.5);
+        letter-spacing: 0.05em;
+    }
+
+    &__body {
+        height: 280px;
+        flex: 1;
+
+        @include respond-to(md) {
+            height: 320px;
+        }
+    }
+
+    &__loading {
+        @include flex-center;
+        height: 100%;
+        color: $color-text-muted;
+        font-size: $font-size-sm;
+
+        span {
+            animation: pulse 1.5s ease infinite;
+        }
+    }
+}

@@ -1,0 +1,192 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: $z-dropdown;
+    @include glass;
+
+    &__inner {
+        @include flex-between;
+        height: $navbar-height;
+        max-width: 1400px;
+        margin-inline: auto;
+        padding-inline: $space-4;
+
+        @include respond-to(sm) {
+            padding-inline: $space-6;
+        }
+
+        @include respond-to(md) {
+            padding-inline: $space-8;
+        }
+    }
+
+    &__logo {
+        @include flex-center;
+        gap: $space-2;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+        letter-spacing: -0.01em;
+        transition: opacity $transition-fast;
+
+        strong {
+            color: $color-accent-primary;
+        }
+
+        &:hover {
+            opacity: 0.9;
+        }
+    }
+
+    &__logo_icon {
+        font-size: 1.4rem;
+        filter: drop-shadow(0 0 8px rgba($color-accent-primary, 0.6));
+    }
+
+    &__links {
+        display: none;
+        @include flex-center;
+        gap: $space-2;
+
+        @include respond-to(sm) {
+            display: flex;
+        }
+    }
+
+    &__link {
+        padding: $space-2 $space-4;
+        border-radius: $radius-md;
+        color: $color-text-secondary;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        transition: all $transition-fast;
+
+        &:hover {
+            color: $color-text-primary;
+            background: $color-bg-elevated;
+        }
+
+        &--active {
+            color: $color-accent-primary;
+            background: rgba($color-accent-primary, 0.1);
+        }
+    }
+
+    &__cta {
+        @include btn-primary;
+        font-size: $font-size-sm;
+        padding: $space-2 $space-5;
+        min-height: 36px;
+    }
+
+    &__user {
+        @include flex-center;
+        gap: $space-3;
+    }
+
+    &__username {
+        color: $color-text-secondary;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+
+        &::before {
+            content: '👤 ';
+        }
+    }
+
+    &__logout {
+        @include btn-ghost;
+        font-size: $font-size-sm;
+        padding: $space-2 $space-4;
+        min-height: 36px;
+    }
+
+    // Hamburger button (mobile)
+    &__hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: $space-2;
+        min-height: 44px;
+        min-width: 44px;
+        @include flex-center;
+
+        @include respond-to(sm) {
+            display: none;
+        }
+
+        span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: $color-text-secondary;
+            border-radius: 2px;
+            transition: all $transition-fast;
+        }
+
+        &--open {
+            span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            span:nth-child(2) {
+                opacity: 0;
+            }
+
+            span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+        }
+    }
+
+    // Mobile dropdown
+    &__mobile {
+        @include flex-column;
+        gap: $space-1;
+        padding: $space-4;
+        border-top: 1px solid $color-border;
+        animation: fadeIn 0.2s ease;
+
+        @include respond-to(sm) {
+            display: none;
+        }
+    }
+
+    &__mobile_link {
+        padding: $space-3 $space-4;
+        border-radius: $radius-md;
+        color: $color-text-secondary;
+        font-size: $font-size-base;
+        transition: all $transition-fast;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+
+        &:hover {
+            color: $color-text-primary;
+            background: $color-bg-elevated;
+        }
+    }
+
+    &__mobile_user {
+        padding: $space-3 $space-4;
+        color: $color-text-muted;
+        font-size: $font-size-sm;
+    }
+
+    &__mobile_logout {
+        @include btn-ghost;
+        width: 100%;
+        justify-content: center;
+    }
+
+    &__mobile_cta {
+        @include btn-primary;
+        width: 100%;
+        justify-content: center;
+        margin-top: $space-2;
+    }
+}

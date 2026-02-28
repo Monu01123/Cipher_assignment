@@ -1,0 +1,108 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.card {
+    @include card;
+    @include flex-column;
+    gap: $space-3;
+    padding: $space-6;
+    cursor: pointer;
+    transition: all $transition-normal;
+    animation: fadeIn 0.3s ease;
+    border: 1px solid $color-border;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba($color-accent-primary, 0.05) 0%, transparent 60%);
+        opacity: 0;
+        transition: opacity $transition-normal;
+    }
+
+    &:hover {
+        border-color: rgba($color-accent-primary, 0.5);
+        box-shadow: $shadow-glow;
+        transform: translateY(-3px);
+
+        &::before {
+            opacity: 1;
+        }
+
+        .card__arrow {
+            color: $color-accent-primary;
+            transform: translateX(4px);
+        }
+    }
+
+    &__header {
+        @include flex-center;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: $space-2;
+    }
+
+    &__badge {
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semibold;
+        padding: 3px $space-3;
+        border-radius: $radius-full;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+
+        &--beginner {
+            background: rgba($color-beginner, 0.15);
+            color: $color-beginner;
+        }
+
+        &--intermediate {
+            background: rgba($color-intermediate, 0.15);
+            color: $color-intermediate;
+        }
+
+        &--advanced {
+            background: rgba($color-advanced, 0.15);
+            color: $color-advanced;
+        }
+    }
+
+    &__tag {
+        font-size: $font-size-xs;
+        color: $color-text-muted;
+        background: $color-bg-tertiary;
+        padding: 2px $space-3;
+        border-radius: $radius-full;
+        border: 1px solid $color-border;
+    }
+
+    &__title {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+        line-height: 1.4;
+    }
+
+    &__description {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+        line-height: 1.6;
+        @include truncate(3);
+        flex: 1;
+    }
+
+    &__footer {
+        margin-top: $space-2;
+        padding-top: $space-4;
+        border-top: 1px solid $color-border;
+    }
+
+    &__arrow {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        color: $color-text-muted;
+        transition: all $transition-fast;
+        display: inline-block;
+    }
+}

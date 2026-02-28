@@ -1,0 +1,149 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.viewer {
+    @include flex-column;
+    height: 100%;
+    min-height: 0;
+
+    &__tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space-1;
+        padding: $space-3;
+        border-bottom: 1px solid $color-border;
+        background: $color-bg-secondary;
+        border-radius: $radius-lg $radius-lg 0 0;
+        overflow-x: auto;
+        @include custom-scrollbar;
+    }
+
+    &__tab {
+        @include flex-center;
+        gap: $space-1;
+        padding: $space-2 $space-3;
+        border-radius: $radius-md;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-medium;
+        color: $color-text-secondary;
+        background: transparent;
+        border: 1px solid transparent;
+        transition: all $transition-fast;
+        min-height: 34px;
+        white-space: nowrap;
+        cursor: pointer;
+
+        &:hover {
+            background: $color-bg-elevated;
+            color: $color-text-primary;
+        }
+
+        &--active {
+            background: rgba($color-accent-primary, 0.15);
+            border-color: rgba($color-accent-primary, 0.4);
+            color: $color-accent-primary;
+        }
+    }
+
+    &__tab_icon {
+        font-size: 0.7rem;
+        opacity: 0.6;
+    }
+
+    &__content {
+        @include flex-column;
+        flex: 1;
+        min-height: 0;
+        padding: $space-4;
+    }
+
+    &__meta {
+        font-size: $font-size-xs;
+        color: $color-text-muted;
+        margin-bottom: $space-3;
+        padding: $space-2 $space-3;
+        background: $color-bg-secondary;
+        border-radius: $radius-md;
+        @include flex-center;
+        justify-content: flex-start;
+        gap: $space-2;
+    }
+
+    &__scroll {
+        overflow: auto;
+        flex: 1;
+        @include custom-scrollbar;
+    }
+
+    &__table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: $font-size-xs;
+        font-family: $font-mono;
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+
+            tr {
+                background: $color-bg-elevated;
+            }
+
+            th {
+                text-align: left;
+                padding: $space-2 $space-3;
+                border-bottom: 2px solid $color-accent-primary;
+                white-space: nowrap;
+                @include flex-column;
+            }
+        }
+
+        tbody tr {
+            border-bottom: 1px solid $color-border;
+            transition: background $transition-fast;
+
+            &:hover {
+                background: $color-bg-elevated;
+            }
+
+            &:last-child {
+                border-bottom: none;
+            }
+        }
+
+        td {
+            padding: $space-2 $space-3;
+            color: $color-text-secondary;
+            max-width: 200px;
+            @include truncate;
+        }
+    }
+
+    &__col_name {
+        display: block;
+        color: $color-text-primary;
+        font-weight: $font-weight-semibold;
+    }
+
+    &__col_type {
+        display: block;
+        font-size: 10px;
+        color: $color-accent-primary;
+        opacity: 0.8;
+        font-weight: $font-weight-regular;
+    }
+
+    &__null {
+        color: $color-text-muted;
+        font-style: italic;
+    }
+}
+
+.empty {
+    @include flex-center;
+    padding: $space-12;
+    color: $color-text-muted;
+    font-size: $font-size-sm;
+    text-align: center;
+}
